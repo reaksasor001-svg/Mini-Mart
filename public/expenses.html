@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Expenses | Mini-Mart</title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <div class="min-h-screen lg:flex">
+      <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0">
+        <a href="/owner-dashboard.html" class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-600 text-lg font-bold text-white">M</span>
+          <span><span class="block text-lg font-bold tracking-tight">Mini-Mart</span><span class="text-xs text-slate-500">Business finances</span></span>
+        </a>
+        <nav class="flex-1 space-y-1 px-3 py-6" aria-label="Main navigation">
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50" href="/owner-dashboard.html"><span aria-hidden="true">▦</span> Owner dashboard</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50" href="/reports.html"><span aria-hidden="true">▥</span> Reports</a>
+          <a class="flex items-center gap-3 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-700" href="/expenses.html" aria-current="page"><span aria-hidden="true">↗</span> Expenses</a>
+        </nav>
+        <div class="border-t border-slate-100 p-4">
+          <div class="mb-3 flex items-center gap-3 px-2">
+            <span id="user-avatar" class="grid h-9 w-9 place-items-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">O</span>
+            <span class="min-w-0"><span id="user-name" class="block truncate text-sm font-semibold">Owner</span><span class="block text-xs text-slate-500">Business owner</span></span>
+          </div>
+          <button id="logout-button" class="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-50">Sign out</button>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="fixed inset-0 z-20 hidden bg-slate-900/40 lg:hidden"></div>
+      <main class="min-w-0 flex-1 lg:ml-64">
+        <header class="flex h-20 items-center gap-3 border-b border-slate-200 bg-white px-4 sm:px-8">
+          <button id="menu-button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open navigation">☰</button>
+          <div><p class="text-xs font-medium uppercase tracking-wider text-slate-500">Business finances</p><h1 class="text-xl font-bold tracking-tight sm:text-2xl">Expenses</h1></div>
+        </header>
+        <section class="mx-auto max-w-7xl space-y-6 p-4 sm:p-8">
+          <div id="page-error" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></div>
+          <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div class="mb-5"><h2 id="form-title" class="text-lg font-semibold">Record an expense</h2><p class="mt-1 text-sm text-slate-500">Add a business expense to the owner reports.</p></div>
+            <div id="form-message" class="mb-4 hidden rounded-lg px-3 py-2 text-sm" role="status"></div>
+            <form id="expense-form" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <label class="text-sm font-medium text-slate-700">Expense name<input id="expense-name" name="expenseName" type="text" maxlength="160" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" placeholder="e.g. Electricity bill" /></label>
+              <label class="text-sm font-medium text-slate-700">Category<input id="expense-category" name="category" type="text" maxlength="80" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" placeholder="e.g. Utilities" /></label>
+              <label class="text-sm font-medium text-slate-700">Amount<input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" placeholder="0.00" /></label>
+              <label class="text-sm font-medium text-slate-700">Date<input id="expense-date" name="expenseDate" type="date" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label>
+              <div class="flex flex-wrap gap-2 md:col-span-2 xl:col-span-4">
+                <button id="save-expense" type="submit" class="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60">Save expense</button>
+                <button id="cancel-edit" type="button" class="hidden rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-200 px-4 py-4 sm:px-5">
+              <div class="mb-4"><h2 class="font-semibold">Expense history</h2><p id="expense-count" class="mt-1 text-sm text-slate-500">Loading expenses…</p></div>
+              <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(160px,220px)_minmax(160px,220px)_auto_auto] xl:items-end">
+                <label class="text-sm font-medium text-slate-700">From<input id="filter-start-date" type="date" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label>
+                <label class="text-sm font-medium text-slate-700">To<input id="filter-end-date" type="date" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-normal outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label>
+                <button id="apply-date-filter" class="rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-900">Apply dates</button>
+                <button id="clear-date-filter" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Clear</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3 font-semibold">Date</th><th class="px-4 py-3 font-semibold">Expense</th><th class="px-4 py-3 font-semibold">Category</th><th class="px-4 py-3 text-right font-semibold">Amount</th><th class="px-5 py-3 text-right font-semibold">Actions</th></tr></thead>
+                <tbody id="expenses-table-body" class="divide-y divide-slate-100"></tbody>
+                <tfoot class="border-t-2 border-slate-200 bg-slate-50"><tr><th colspan="3" class="px-5 py-4 text-right text-sm font-semibold text-slate-700">Total for displayed expenses</th><td id="expenses-total" class="whitespace-nowrap px-4 py-4 text-right text-base font-bold text-slate-900">0.00</td><td></td></tr></tfoot>
+              </table>
+            </div>
+            <div id="expenses-empty" class="hidden px-6 py-12 text-center"><div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-xl text-slate-500">↗</div><h3 class="mt-3 font-semibold">No expenses found</h3><p class="mt-1 text-sm text-slate-500">Record an expense or adjust the date filter.</p></div>
+            <div id="expenses-loading" class="px-6 py-10 text-center text-sm text-slate-500">Loading expenses…</div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/js/common.js" defer></script>
+    <script src="/js/expenses.js" defer></script>
+  </body>
+</html>

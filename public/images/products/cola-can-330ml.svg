@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Cola Can 330ml</title>
+  <desc id="description">Drinks product illustration</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d94c43" /><stop offset="1" stop-color="#183448" /></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#102636" flood-opacity=".25" /></filter>
+  </defs>
+  <rect width="640" height="420" rx="32" fill="url(#background)" />
+  <circle cx="548" cy="68" r="115" fill="#fff" opacity=".09" />
+  <circle cx="72" cy="380" r="145" fill="#fff" opacity=".07" />
+  <g filter="url(#shadow)">
+    <rect x="232" y="52" width="176" height="204" rx="34" fill="#fff" opacity=".96" />
+    <path d="M253 79h134v27H253z" fill="#d94c43" opacity=".28" />
+    <text x="320" y="190" text-anchor="middle" font-family="Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="82">🥤</text>
+  </g>
+  <text x="320" y="316" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Cola Can 330ml</text>
+  <text x="320" y="354" text-anchor="middle" fill="#fff" opacity=".82" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="3">DRINKS</text>
+</svg>

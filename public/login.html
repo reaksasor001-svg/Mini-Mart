@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | Mini-Mart</title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="grid min-h-screen place-items-center bg-slate-50 px-4 text-slate-900">
+    <main class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="mb-7 flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-600 text-lg font-bold text-white">M</span><div><h1 class="text-xl font-bold">Mini-Mart</h1><p class="text-sm text-slate-500">Sign in to your account</p></div></div>
+      <form id="login-form" class="space-y-4">
+        <label for="identifier" class="block text-sm font-medium text-slate-700">Username or email <input id="identifier" name="identifier" type="text" autocomplete="username" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label>
+        <label for="password" class="block text-sm font-medium text-slate-700">Password
+          <span class="relative mt-1.5 block">
+            <input id="password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-16 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
+            <button id="toggle-password" type="button" class="absolute inset-y-0 right-0 rounded-r-lg px-3 text-xs font-semibold text-slate-500 hover:text-slate-800" aria-label="Show password" aria-pressed="false">Show</button>
+          </span>
+        </label>
+        <p id="login-error" class="hidden text-sm text-red-600" role="alert"></p>
+        <button id="login-button" type="submit" class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-60">Login</button>
+        <div class="flex justify-between gap-3 pt-1 text-sm">
+          <a href="/" class="font-medium text-slate-500 hover:text-slate-700">Back to home</a>
+          <a href="#forgot-password" id="forgot-password-link" class="font-semibold text-emerald-700 hover:text-emerald-800">Forgot password?</a>
+        </div>
+        <p id="forgot-password-message" class="hidden rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">Please contact your store administrator to reset your password.</p>
+      </form>
+    </main>
+    <script src="/js/common.js" defer></script>
+    <script src="/js/login.js" defer></script>
+  </body>
+</html>

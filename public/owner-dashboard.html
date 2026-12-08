@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Owner Dashboard | Mini-Mart</title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <div class="min-h-screen lg:flex">
+      <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0">
+        <a href="/owner-dashboard.html" class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-600 text-lg font-bold text-white">M</span>
+          <span><span class="block text-lg font-bold tracking-tight">Mini-Mart</span><span class="text-xs text-slate-500">Business overview</span></span>
+        </a>
+        <nav class="flex-1 space-y-1 px-3 py-6" aria-label="Main navigation">
+          <a class="flex items-center gap-3 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-700" href="/owner-dashboard.html" aria-current="page"><span aria-hidden="true">▦</span> Owner dashboard</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50" href="/reports.html"><span aria-hidden="true">▥</span> Reports</a>
+          <a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50" href="/expenses.html"><span aria-hidden="true">↗</span> Expenses</a>
+        </nav>
+        <div class="border-t border-slate-100 p-4">
+          <div class="mb-3 flex items-center gap-3 px-2">
+            <span id="user-avatar" class="grid h-9 w-9 place-items-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">O</span>
+            <span class="min-w-0"><span id="user-name" class="block truncate text-sm font-semibold">Owner</span><span class="block text-xs text-slate-500">Business owner</span></span>
+          </div>
+          <button id="logout-button" class="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-50">Sign out</button>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="fixed inset-0 z-20 hidden bg-slate-900/40 lg:hidden"></div>
+      <main class="min-w-0 flex-1 lg:ml-64">
+        <header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-8">
+          <div class="flex items-center gap-3">
+            <button id="menu-button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open navigation">☰</button>
+            <div><p class="text-xs font-medium uppercase tracking-wider text-slate-500">Business performance</p><h1 class="text-xl font-bold tracking-tight sm:text-2xl">Owner dashboard</h1></div>
+          </div>
+          <p id="today-label" class="hidden text-sm font-medium text-slate-500 sm:block"></p>
+        </header>
+
+        <section class="mx-auto max-w-7xl space-y-6 p-4 sm:p-8">
+          <div id="dashboard-error" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></div>
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Today's Sales</p><p id="today-sales" class="mt-3 text-2xl font-bold">—</p><p class="mt-2 text-xs text-slate-500">Revenue today</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Monthly Sales</p><p id="monthly-sales" class="mt-3 text-2xl font-bold">—</p><p class="mt-2 text-xs text-slate-500">Revenue this month</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Total Revenue</p><p id="total-revenue" class="mt-3 text-2xl font-bold">—</p><p class="mt-2 text-xs text-slate-500">All-time, excluding cancelled sales</p></article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm font-medium text-slate-500">Total Expenses</p><p id="total-expenses" class="mt-3 text-2xl font-bold">—</p><p class="mt-2 text-xs text-slate-500">All recorded expenses</p></article>
+            <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm"><p class="text-sm font-medium text-emerald-800">Estimated Profit</p><p id="estimated-profit" class="mt-3 text-2xl font-bold text-emerald-900">—</p><p class="mt-2 text-xs text-emerald-800">Revenue − purchase cost − expenses</p></article>
+          </div>
+
+          <div class="grid gap-6 xl:grid-cols-2">
+            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="mb-4"><h2 class="font-semibold">Revenue vs Expenses</h2><p class="mt-1 text-sm text-slate-500">Monthly totals for the last 12 months</p></div>
+              <div class="relative h-72"><canvas id="monthly-chart" aria-label="Monthly revenue and expenses for the last twelve months" role="img"></canvas><p id="monthly-chart-error" class="hidden absolute inset-0 grid place-items-center text-sm text-slate-500">Chart could not be loaded.</p></div>
+            </section>
+            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="mb-4"><h2 class="font-semibold">Daily Sales</h2><p class="mt-1 text-sm text-slate-500">Revenue for the last 30 days</p></div>
+              <div class="relative h-72"><canvas id="daily-chart" aria-label="Daily sales for the last thirty days" role="img"></canvas><p id="daily-chart-error" class="hidden absolute inset-0 grid place-items-center text-sm text-slate-500">Chart could not be loaded.</p></div>
+            </section>
+          </div>
+
+          <div class="grid gap-6 xl:grid-cols-3">
+            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-1">
+              <div class="mb-4"><h2 class="font-semibold">Best-Selling Products</h2><p class="mt-1 text-sm text-slate-500">Top 5 by units sold</p></div>
+              <div class="relative h-72"><canvas id="best-sellers-chart" aria-label="Top five best-selling products by quantity" role="img"></canvas><p id="best-sellers-empty" class="hidden absolute inset-0 grid place-items-center text-sm text-slate-500">No product sales yet.</p><p id="best-sellers-chart-error" class="hidden absolute inset-0 grid place-items-center text-sm text-slate-500">Chart could not be loaded.</p></div>
+            </section>
+            <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
+              <div class="border-b border-slate-100 px-5 py-4"><h2 class="font-semibold">Recent Daily Summary</h2><p class="mt-1 text-sm text-slate-500">Last 7 days</p></div>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[690px] text-left text-sm">
+                  <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3 font-semibold">Date</th><th class="px-4 py-3 text-right font-semibold">Revenue</th><th class="px-4 py-3 text-right font-semibold">Purchase Cost</th><th class="px-4 py-3 text-right font-semibold">Expenses</th><th class="px-5 py-3 text-right font-semibold">Estimated Profit</th></tr></thead>
+                  <tbody id="daily-summary-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-5 py-4"><h2 class="font-semibold">Monthly Report Summary</h2><p class="mt-1 text-sm text-slate-500">Last 6 months</p></div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[690px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3 font-semibold">Month</th><th class="px-4 py-3 text-right font-semibold">Revenue</th><th class="px-4 py-3 text-right font-semibold">Purchase Cost</th><th class="px-4 py-3 text-right font-semibold">Expenses</th><th class="px-5 py-3 text-right font-semibold">Estimated Profit</th></tr></thead>
+                <tbody id="monthly-summary-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="text-xs text-slate-500">Estimated profit is an estimate based on recorded product purchase costs and expenses.</p>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer referrerpolicy="no-referrer"></script>
+    <script src="/js/common.js" defer></script>
+    <script src="/js/owner-dashboard.js" defer></script>
+  </body>
+</html>

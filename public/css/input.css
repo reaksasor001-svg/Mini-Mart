@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    button {
+      min-height: 44px;
+    }
+
+    aside nav a {
+      min-height: 44px;
+    }
+
+    .modal-actions {
+      align-items: stretch;
+      flex-direction: column-reverse;
+    }
+
+    .modal-actions > button {
+      width: 100%;
+    }
+  }
+}
